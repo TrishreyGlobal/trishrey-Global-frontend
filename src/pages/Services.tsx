@@ -1,94 +1,66 @@
-import React, { useState } from 'react';
-import HomeImageAnimation from '../components/layouts/HomeImageAnimation';
+// import React, { useState } from 'react';
+// import HomeImageAnimation from '../components/layouts/HomeImageAnimation';
+
+import MyServiceCard from "../components/ui/MyServiceCard";
 
 const services = [
   {
     title: 'Skilled Manpower',
     description: 'Vetted, trained professionals deployed across operations, administration, and technical roles.',
-    image: 'https://unsplash.com',
+    image: '/skilledManpower.jpg',
   },
   {
     title: 'Security & Surveillance',
     description: '24/7 on-site guarding, CCTV monitoring, and access control systems for complete facility safety.',
-    image: 'https://unsplash.com',
+    image: '/securityAndSurveillance.jpg',
   },
   {
     title: 'IT Hardware',
     description: 'Enterprise laptops, servers, networking gear, and ongoing hardware maintenance.',
-    image: 'https://unsplash.com',
+    image: '/itHardware.png',
   },
   {
     title: 'Civil Construction',
     description: 'End-to-end commercial renovation, structural work, and turnkey facility build-outs.',
-    image: 'https://unsplash.com',
+    image: '/construction1.jpg',
   },
   {
     title: 'Event Management',
     description: 'Corporate conferences, exhibitions, and institutional events executed down to every detail.',
-    image: 'https://unsplash.com',
+    image: '/eventManagement.png',
   },
   {
     title: 'Advertising & Travel',
     description: 'Brand visibility campaigns alongside seamless corporate travel and logistics coordination.',
-    image: 'https://unsplash.com',
+    image: '/billboard.png',
   },
 ];
 
 export const Services = () => {
-  const [hoveredCard, setHoveredCard] = useState(null);
+  // const [hoveredCard, setHoveredCard] = useState(null);
 
   return (
-    <div style={styles.page}>
+    <div >
+      <div >
+        <div >
+          <h1 style={styles.heading}>Our Core Services</h1>
+        </div>
+      </div>
+      <div style={styles.page}>
+        {services.map((service, index) => (
+        <div key={index} style={styles.card}>
+          <MyServiceCard
+          key={index}
+          title={service.title}
+          description={service.description}
+          imageUrl={service.image}
+          buttonText="Book Service"
+          buttonLink=""
+        />
+        </div>
+      ))}
+      </div>
       
-
-      {/* Embedded Image Card Grid Section */}
-      <section style={styles.servicesSection}>
-        <div style={styles.sectionHeader}>
-          <h2 style={styles.sectionTitle}>Our Core Services</h2>
-          <p style={styles.sectionSubtitle}>
-            Reliable execution across every operational requirement
-          </p>
-        </div>
-
-        <div style={styles.cardGrid}>
-          {services.map((service, index) => {
-            const isHovered = hoveredCard === index;
-
-            return (
-              <div
-                key={index}
-                onMouseEnter={() => setHoveredCard(index)}
-                onMouseLeave={() => setHoveredCard(null)}
-                style={{
-                  ...styles.card,
-                  transform: isHovered ? 'translateY(-6px)' : 'translateY(0)',
-                  boxShadow: isHovered
-                    ? '0 16px 32px rgba(0, 123, 255, 0.14)'
-                    : '0 4px 16px rgba(0, 0, 0, 0.06)',
-                }}
-              >
-                {/* Embedded Top Image */}
-                <div style={styles.imageWrapper}>
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    style={{
-                      ...styles.cardImage,
-                      transform: isHovered ? 'scale(1.06)' : 'scale(1)',
-                    }}
-                  />
-                </div>
-
-                {/* Card Content */}
-                <div style={styles.cardBody}>
-                  <h3 style={styles.cardTitle}>{service.title}</h3>
-                  <p style={styles.cardText}>{service.description}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
     </div>
   );
 };
@@ -98,26 +70,17 @@ const styles = {
     maxWidth: '1200px',
     margin: '0 auto',
     padding: '20px 24px 80px',
-  },
-  heroWrapper: {
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '48px',
-    flexWrap: 'wrap',
-    marginBottom: '80px',
-  },
-  leftColumn: {
-    flex: '1 1 480px',
-    textAlign: 'left',
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+    gap: '28px'
   },
   heading: {
-    color: '#007bff',
-    fontSize: '2.75rem',
+    color: '#0D2447',
+    fontSize: '2rem',
     fontWeight: '700',
     lineHeight: 1.2,
     marginBottom: '20px',
+    alignSelf: 'center',
   },
   paragraph: {
     fontSize: '1.05rem',
@@ -167,13 +130,13 @@ const styles = {
     gap: '28px',
   },
   card: {
-    backgroundColor: '#fff',
     borderRadius: '16px',
     overflow: 'hidden', // Clips the embedded image cleanly to the card's rounded top corners
     border: '1px solid #eaeaea',
-    transition: 'transform 0.3s ease, box-shadow 0.3s ease',
     display: 'flex',
     flexDirection: 'column',
+    transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+    cursor: 'pointer',
   },
   imageWrapper: {
     width: '100%',

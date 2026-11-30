@@ -3,9 +3,9 @@ import HomeImageAnimation from '../components/layouts/HomeImageAnimation';
 
 export const Home = () => {
   return (
-    <div className="container mt-5" style={styles.wrapper}>
+    <div className="container mt-5" >
       {/* Left Column: Hero Text */}
-      <div style={styles.leftColumn}>
+      <div >
         <h1 style={styles.heading}>
           One partner for the services your business runs on
         </h1>
