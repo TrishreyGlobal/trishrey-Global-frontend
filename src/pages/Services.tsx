@@ -3,6 +3,7 @@
 
 import MyServiceCard from "../components/ui/MyServiceCard";
 
+
 const services = [
   {
     title: 'Skilled Manpower',
@@ -81,6 +82,7 @@ const styles = {
     lineHeight: 1.2,
     marginBottom: '20px',
     alignSelf: 'center',
+    flexdirection: 'column',
   },
   paragraph: {
     fontSize: '1.05rem',
@@ -134,7 +136,6 @@ const styles = {
     overflow: 'hidden', // Clips the embedded image cleanly to the card's rounded top corners
     border: '1px solid #eaeaea',
     display: 'flex',
-    flexDirection: 'column',
     transition: 'transform 0.3s ease, box-shadow 0.3s ease',
     cursor: 'pointer',
   },

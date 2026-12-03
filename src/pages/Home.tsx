@@ -1,92 +1,54 @@
-
+import { Link } from 'react-router-dom';
+import Container from 'react-bootstrap/Container';
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
 import HomeImageAnimation from '../components/layouts/HomeImageAnimation';
 
 export const Home = () => {
   return (
-    <div className="container mt-5" >
-      {/* Left Column: Hero Text */}
-      <div >
-        <h1 style={styles.heading}>
-          One partner for the services your business runs on
-        </h1>
+    <Container className="py-5">
+      <Row className="align-items-center g-5">
+        {/* Left column: hero text */}
+        <Col lg={6}>
+          <h1 className="display-5 fw-bold mb-4">
+            <span className="text-primary">One partner</span> for the services your business runs on
+          </h1>
 
-        <p style={styles.paragraph}>
-          Trishey Global Pvt. Ltd. brings together the practical services that
-          businesses and institutions depend on: skilled manpower, security and
-          surveillance, IT hardware, civil construction, event management,
-          advertising, and travel. Instead of coordinating a different vendor
-          for every need, you work with one accountable team.
-        </p>
+          <p>
+            Trishrey Global Pvt. Ltd. brings together the practical services that businesses and institutions
+            depend on: skilled manpower, security and surveillance, IT hardware, civil construction, event
+            management, advertising, and travel. Instead of coordinating a different vendor for every need, you
+            work with one accountable team.
+          </p>
 
-        <p style={styles.paragraph}>
-          We begin by understanding what you actually need, agree the scope and
-          pricing with you up front, and stay involved until the work is done
-          properly.
-        </p>
+          <p>
+            We begin by understanding what you actually need, agree the scope and pricing with you up front, and
+            stay involved until the work is done properly.
+          </p>
 
-        <ul style={styles.list}>
-          <li style={styles.listItem}>One point of contact for multiple services</li>
-          <li style={styles.listItem}>Clear scope and pricing before work begins</li>
-          <li style={styles.listItem}>Responsive support after delivery</li>
-        </ul>
-      </div>
+          <ul className="fw-medium ps-3 mb-4">
+            <li>One point of contact for multiple services</li>
+            <li>Clear scope and pricing before work begins</li>
+            <li>Responsive support after delivery</li>
+          </ul>
 
-      {/* Right Column: Image Animation */}
-      <div style={styles.rightColumn}>
-        <HomeImageAnimation />
-      </div>
-    </div>
+          <div className="d-flex flex-wrap gap-3">
+            <Link to="/services" className="btn btn-primary btn-lg">
+              Explore Services
+            </Link>
+            <Link to="/contact" className="btn btn-accent btn-lg">
+              Book a Consultation
+            </Link>
+          </div>
+        </Col>
+
+        {/* Right column: image animation */}
+        <Col lg={6}>
+          <HomeImageAnimation />
+        </Col>
+      </Row>
+    </Container>
   );
-};
-
-const styles = {
-  wrapper: {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    padding: '40px 24px',
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '48px',
-    flexWrap: 'wrap', // Stacks cleanly on smaller screens
-  },
-  leftColumn: {
-    flex: '1 1 480px',
-    textAlign: 'left',
-  },
-  heading: {
-    color: '#0D2447',
-    fontSize: '2.75rem',
-    fontWeight: '700',
-    lineHeight: 1.2,
-    marginBottom: '20px',
-  },
-  paragraph: {
-    fontSize: '1.05rem',
-    lineHeight: 1.65,
-    color: '#333',
-    marginBottom: '16px',
-  },
-  list: {
-    paddingLeft: '20px',
-    marginTop: '12px',
-    color: '#222',
-    lineHeight: 1.8,
-    fontWeight: '500',
-  },
-  listItem: {
-    marginBottom: '6px',
-  },
-  rightColumn: {
-    flex: '1 1 420px',
-    minHeight: '420px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    borderRadius: '16px',
-  },
 };
 
 export default Home;
